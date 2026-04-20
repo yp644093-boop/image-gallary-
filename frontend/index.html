@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery | Premium Visuals</title>
+    <meta name="description" content="A premium, accessible client-side image gallery with filters and lightbox.">
+    
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-top">
+            <h1 class="logo">Image Gallery<span>.</span></h1>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                <i data-lucide="moon"></i>
+            </button>
+        </div>
+        <div class="container">
+            <p class="subtitle">Curated visual experiences</p>
+            
+            <div class="controls-wrapper">
+                <nav class="filter-bar" aria-label="Gallery filters">
+                    <button class="filter-btn active" data-filter="all">All Works</button>
+                    <button class="filter-btn" data-filter="nature">Nature</button>
+                    <button class="filter-btn" data-filter="urban">Urban</button>
+                    <button class="filter-btn" data-filter="tech">Technology</button>
+                    <button class="filter-btn" data-filter="people">People</button>
+                </nav>
+
+                <div class="search-container">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="gallery-search" placeholder="Search gallery..." aria-label="Search images">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div id="gallery-grid" class="gallery-grid" role="list">
+            <!-- Images will be injected here by script.js -->
+            <div class="loader">Loading gallery...</div>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button class="lightbox-close" aria-label="Close lightbox" id="close-lightbox">&times;</button>
+        
+        <div class="lightbox-content">
+            <button class="lightbox-nav prev" id="prev-btn" aria-label="Previous image">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            
+            <figure class="lightbox-figure">
+                <div class="lightbox-img-wrapper">
+                    <img id="lightbox-img" src="" alt="">
+                    <div class="lightbox-actions">
+                        <button id="download-btn" class="action-btn" title="Download">
+                            <i data-lucide="download"></i>
+                        </button>
+                        <button id="fullscreen-btn" class="action-btn" title="Fullscreen">
+                            <i data-lucide="maximize"></i>
+                        </button>
+                        <button id="share-btn" class="action-btn" title="Share link">
+                            <i data-lucide="share-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <figcaption id="lightbox-caption"></figcaption>
+            </figure>
+            
+            <button class="lightbox-nav next" id="next-btn" aria-label="Next image">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
